@@ -1,0 +1,111 @@
+{
+  "id": "apick-auction-change-feed",
+  "bin": "auction-change-feed",
+  "title": "경매 신규·변경 피드 수집",
+  "description": "지정 시각 이후 새로 나오거나 바뀐 경매 물건을 기록 순서대로 받아 신규·변경·매각·유찰 유형별로 정리합니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "since",
+      "help": "이 시각 이후(ISO 8601)"
+    },
+    {
+      "name": "type",
+      "help": "변경 유형",
+      "choices": [
+        "new",
+        "changed",
+        "sold",
+        "failed",
+        "removed"
+      ]
+    },
+    {
+      "name": "court",
+      "help": "법원 이름"
+    },
+    {
+      "name": "count",
+      "help": "최대 건수",
+      "default": "100"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/court_auction_changes",
+      "params": {
+        "since": "{opt.since}",
+        "change_type": "{opt.type}",
+        "court": "{opt.court}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "유형",
+      "path": [
+        "change_type",
+        "changeType"
+      ]
+    },
+    {
+      "name": "사건번호",
+      "path": [
+        "caseNo"
+      ]
+    },
+    {
+      "name": "법원",
+      "path": [
+        "court"
+      ]
+    },
+    {
+      "name": "소재지",
+      "path": [
+        "address"
+      ]
+    },
+    {
+      "name": "최저가",
+      "path": [
+        "minimumPrice"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "변경 시각",
+      "path": [
+        "changedAt",
+        "changed_at"
+      ]
+    },
+    {
+      "name": "다음 커서",
+      "path": [
+        "next_cursor",
+        "nextCursor"
+      ],
+      "scope": "root"
+    }
+  ],
+  "rows": {
+    "path": [
+      "items",
+      "changes"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "유형",
+      "title": "유형별"
+    }
+  ],
+  "noInputColumn": true
+}

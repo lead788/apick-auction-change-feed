@@ -1,0 +1,49 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {
+    "since": "2026-12-01T00:00:00Z",
+    "type": "new"
+  },
+  "mock": {
+    "/rest/court_auction_changes": {
+      "items": [
+        {
+          "change_type": "new",
+          "caseNo": "2025타경33333",
+          "court": "예시남부지방법원",
+          "address": "서울특별시 강서구 등촌동 123-4",
+          "minimumPrice": 288000000,
+          "changedAt": "2026-12-02T01:00:00Z"
+        }
+      ],
+      "next_cursor": "c-100",
+      "cost": 60
+    }
+  },
+  "expect": {
+    "유형": "new",
+    "사건번호": "2025타경33333",
+    "다음 커서": "c-100"
+  },
+  "expectedRows": [
+    {
+      "유형": "new",
+      "사건번호": "2025타경33333",
+      "법원": "예시남부지방법원",
+      "소재지": "서울특별시 강서구 등촌동 123-4",
+      "최저가": "288,000,000",
+      "변경 시각": "2026-12-02T01:00:00Z",
+      "다음 커서": "c-100",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/court_auction_changes"
+  ],
+  "expectedFirstParams": {
+    "since": "2026-12-01T00:00:00Z",
+    "change_type": "new",
+    "limit": "100"
+  }
+}
